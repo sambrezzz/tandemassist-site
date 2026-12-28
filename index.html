@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis — голосовой ассистент для Windows · Tandem</title>
+  <link rel="icon" href="tandem.ico">
+  <link rel="stylesheet" href="site.css">
+  <link rel="preload" href="screens/pastel-home.png" as="image">
+  <script defer src="screens.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="excursion.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a href="#top" class="brand"><img src="tandem.ico" alt="">Tandem</a>
+    <nav aria-label="Разделы сайта"><a href="#design">Экскурсия</a><a href="#commands">Команды</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a></nav>
+    <a class="telegram" href="https://t.me/tandemassist"><i></i>Telegram</a>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="copy">
+        <div class="eyebrow"><span class="win"><i></i><i></i><i></i><i></i></span>Голосовой ассистент для Windows</div>
+        <h1>Jarvis<span>.</span></h1>
+        <p>Управляйте компьютером голосом. Запускайте приложения, включайте музыку и отправляйте сообщения, пока руки заняты.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/sambrezzz/jarvis/releases/latest/download/Jarvis-Setup.exe">Скачать для Windows</a>
+          <a class="button" href="#design">Начать экскурсию</a>
+        </div>
+        <small>Версия 1.1.19 &nbsp; · &nbsp; Windows 10 и 11, 64 бит</small>
+      </div>
+      <div class="voice">
+        <canvas width="1120" height="1120" aria-hidden="true"></canvas>
+        <button id="listen"><span class="sound"><i></i><i></i><i></i><i></i><i></i></span><span id="listenText">Послушать Джарвиса</span></button>
+        <audio id="audio" src="jarvis.wav" preload="metadata"></audio>
+      </div>
+    </section>
+    <section id="design" class="wrap reveal">
+      <div class="titleRow">
+        <div><h2>Экскурсия по Jarvis</h2><p>Нажимайте кнопки прямо в окне или пройдите экскурсию по шагам.</p></div>
+        <div class="segmented" id="themes" aria-label="Оформление"><button aria-pressed="true">Пастель</button><button aria-pressed="false">Скетч</button></div>
+      </div>
+      <div id="viewer">
+        <div class="toolbar">
+          <div class="guide-title"><strong id="step"></strong><span id="caption"></span></div>
+          <button id="expand" title="Развернуть экскурсию" aria-label="Развернуть экскурсию"><i></i></button>
+        </div>
+        <div id="windowPan"><div id="window" role="group" aria-label="Демонстрация Jarvis"></div></div>
+        <div id="guidance">
+          <div id="steps" aria-label="Шаги экскурсии"></div>
+          <span id="tip" role="status"></span>
+          <div class="pager"><button id="back">Назад</button><button id="next" class="primary">Дальше</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap reveal" id="commands">
+      <h2>Что сказать Джарвису?</h2>
+      <div class="commands">
+        <div id="topics"><button>Яндекс Музыка</button><button>Telegram</button><button>Браузер</button><button>Напоминания</button><button>Приложения</button></div>
+        <div id="phraseCard"><div class="speaker"><span class="sound"><i></i><i></i><i></i><i></i><i></i></span>Пример команды</div>
+          <div aria-live="polite"><h3 id="phrase"></h3><p id="result"></p></div>
+          <button id="more">Другой пример</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap reveal" id="price">
+      <h2>Выберите доступ</h2>
+      <div class="plans">
+        <article><h3>Бесплатный</h3><strong>0 ₽</strong><p>Добавьте приложения в «Команды» и запускайте их голосом.</p><a class="button" href="https://github.com/sambrezzz/jarvis/releases/latest/download/Jarvis-Setup.exe">Скачать Jarvis</a></article>
+        <article><h3>Полный</h3><div class="cost"><strong id="amount">190 ₽</strong><div class="segmented" id="period"><button>День</button><button>Месяц</button><button>Год</button></div></div><p>Управляйте музыкой и браузером, отправляйте сообщения и собирайте свои сценарии.</p><a class="button primary" href="https://t.me/tandemassist">Узнать о покупке в Telegram</a></article>
+      </div>
+    </section>
+    <section class="wrap reveal" id="faq">
+      <h2>Частые вопросы</h2>
+      <details><summary>Как добавить первую команду?</summary><p>Откройте «Команды» → «Добавить». Выберите приложение, задайте фразу и нажмите «Добавить команду». Включите микрофон на главной и произнесите фразу.</p><a href="#design" data-screen="add">Открыть в экскурсии</a></details>
+      <details><summary>Нужно ли скачивать Qwen?</summary><p>Для запуска приложений голосом достаточно настроить команды и микрофон. Локальная модель скачивается отдельно, если вы хотите работать с агентом или собирать команды с ИИ.</p></details>
+      <details><summary>Можно ли изменить имя ассистента?</summary><p>Да. В разделе «Настройки» → «Обращение» можно указать несколько имён через точку с запятой.</p><a href="#design" data-screen="settings1">Посмотреть настройки</a></details>
+      <details><summary>Как проверить, слышит ли меня Jarvis?</summary><p>Выключите микрофон на главной, откройте «Настройки» → «Проверка» и нажмите «Проверить микрофон». Проговорите фразы по подсказкам на экране.</p><a href="#design" data-screen="settings6">Посмотреть проверку</a></details>
+      <details><summary>Как обновить Jarvis?</summary><p>Откройте «Настройки» → «Обновления» и нажмите «Проверить обновления».</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#top" class="brand"><img src="tandem.ico" alt="">Tandem</a><a href="https://github.com/sambrezzz/jarvis/releases">История обновлений</a><a href="https://t.me/tandemassist">Telegram</a></footer>
+</body>
+</html>
