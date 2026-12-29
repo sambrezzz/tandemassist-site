@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Контакты и реквизиты · Tandem</title>
+  <link rel="icon" href="tandem.ico">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="wrap"><a class="brand" href="/"><img src="tandem.ico" alt="">Tandem</a><a href="/#price">К тарифам</a></header>
+  <main class="wrap legal">
+    <h1>Контакты и реквизиты</h1>
+    <section>
+      <h2>Разработчик и продавец Jarvis</h2>
+      <p>Самозанятый, плательщик налога на профессиональный доход</p>
+      <p id="seller" role="status" data-nosnippet>Для просмотра реквизитов включите JavaScript.</p>
+    </section>
+    <section>
+      <h2>Как связаться</h2>
+      <p><a href="https://t.me/tandemassist" rel="noreferrer">Tandem в Telegram</a> — новости и обсуждение работы Jarvis.</p>
+      <p>По вопросам доступа, активации и возврата напишите продавцу в чате заказа. Укажите номер заказа и опишите проблему. Не отправляйте пароль или данные карты.</p>
+    </section>
+    <p><a href="terms.html">Пользовательское соглашение</a> · <a href="/">На главную</a></p>
+  </main>
+  <script>
+    const seller = document.getElementById('seller');
+    seller.textContent = 'Загружаем реквизиты…';
+    fetch('https://tandem-seller-contacts.arvis--icensing.workers.dev/seller', {
+      credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(12000)
+    }).then(response => {
+      if (!response.ok) throw Error();
+      return response.text();
+    }).then(text => {
+      seller.textContent = text;
+    }).catch(() => {
+      seller.textContent = 'Не удалось загрузить реквизиты. ';
+      const retry = document.createElement('a');
+      retry.href = 'details.html';
+      retry.textContent = 'Повторить';
+      seller.append(retry);
+    });
+  </script>
+</body>
+</html>
