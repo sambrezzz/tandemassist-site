@@ -1,16 +1,30 @@
+const panel = document.getElementById('requisites');
 const seller = document.getElementById('seller');
-seller.textContent = 'Загружаем реквизиты…';
-fetch('https://tandem-seller-contacts.arvis--icensing.workers.dev/seller', {
-  credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(12000)
-}).then(response => {
-  if (!response.ok) throw Error();
-  return response.text();
-}).then(text => {
-  seller.textContent = text;
-}).catch(() => {
-  seller.textContent = 'Не удалось загрузить реквизиты. ';
-  const retry = document.createElement('a');
-  retry.href = 'details.html';
-  retry.textContent = 'Повторить';
-  seller.append(retry);
-});
+let request;
+async function showSeller() {
+  request?.abort();
+  seller.textContent = '';
+  if (!panel.open) return;
+  const controller = request = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  seller.textContent = 'Загружаем реквизиты…';
+  try {
+    const response = await fetch('https://tandem-seller-contacts.arvis--icensing.workers.dev/seller', {
+      credentials: 'omit', cache: 'no-store', signal: controller.signal
+    });
+    if (!response.ok) throw Error();
+    const text = await response.text();
+    if (!text.trim()) throw Error();
+    if (request === controller && panel.open) seller.textContent = text;
+  } catch {
+    if (request !== controller || !panel.open) return;
+    seller.textContent = 'Не удалось загрузить реквизиты. ';
+    const retry = document.createElement('button');
+    retry.textContent = 'Повторить';
+    retry.onclick = showSeller;
+    seller.append(retry);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+panel.addEventListener('toggle', showSeller);

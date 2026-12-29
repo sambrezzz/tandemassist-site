@@ -9,23 +9,48 @@
   <title>Контакты и реквизиты · Tandem</title>
   <link rel="icon" href="tandem.ico">
   <link rel="stylesheet" href="site.css">
+  <style>
+    body{--edge:#333;--blue:#eee;--muted:#bbb;background:#101010;color:#eee}
+    .brand img{filter:grayscale(1)}
+    :focus-visible{outline-color:white}
+    .legal{max-width:740px;padding:clamp(32px,6vw,64px) 0}
+    .legal h1{font-size:clamp(28px,5vw,40px);margin-bottom:32px}
+    .legal section,.legal details{margin:0;padding:24px 0;border:0;border-top:1px solid var(--edge);background:none;border-radius:0}
+    .legal h2,summary{font-size:18px;font-weight:600;letter-spacing:normal}
+    .legal p{font-size:16px;margin:10px 0 0}
+    .legal a,summary{color:#ddd}
+    .legal a:hover,summary:hover{color:white}
+    .legal #seller{color:#ddd;font-variant-numeric:tabular-nums}
+    .legal details{border-bottom:1px solid var(--edge)}
+    .legal details+p{margin-top:24px;font-size:14px}
+    #seller button{color:inherit;text-decoration:underline;text-underline-offset:4px}
+  </style>
 </head>
 <body>
   <header class="wrap"><a class="brand" href="/"><img src="tandem.ico" alt="">Tandem</a><a href="/#price">К тарифам</a></header>
   <main class="wrap legal">
     <h1>Контакты и реквизиты</h1>
     <section>
-      <h2>Разработчик и продавец Jarvis</h2>
-      <p>Самозанятый, плательщик налога на профессиональный доход</p>
-      <p id="seller" role="status" data-nosnippet>Для просмотра реквизитов включите JavaScript.</p>
+      <h2>Как связаться</h2>
+      <p>Новости Jarvis и обсуждение работы приложения — в <a href="https://t.me/tandemassist" rel="noreferrer">Telegram-канале Tandem</a>.</p>
+      <p>Если вы купили подписку на торговой площадке, напишите продавцу в чате заказа. Там уже есть сведения о покупке.</p>
     </section>
     <section>
-      <h2>Как связаться</h2>
-      <p><a href="https://t.me/tandemassist" rel="noreferrer">Tandem в Telegram</a> — новости и обсуждение работы Jarvis.</p>
-      <p>По вопросам доступа, активации и возврата напишите продавцу в чате заказа. Укажите номер заказа и опишите проблему. Не отправляйте пароль или данные карты.</p>
+      <h2>Если вы оплатили через СБП</h2>
+      <p>Войдите в Jarvis через тот же аккаунт Google, который выбрали при оплате. Откройте «Настройки → Аккаунт» и нажмите «Обновить статус».</p>
+      <p>Если деньги списались, а доступ не появился, сохраните чек. Повторно оплачивать подписку не нужно.</p>
     </section>
+    <section>
+      <h2>Обращение по поводу возврата</h2>
+      <p>Укажите дату покупки, срок подписки и причину возврата. Номер операции сообщайте только в личной переписке с продавцом. Не публикуйте чек в комментариях и не отправляйте пароли или данные карты.</p>
+    </section>
+    <details id="requisites">
+      <summary>Реквизиты продавца</summary>
+      <p>Разработчик и продавец Jarvis применяет налог на профессиональный доход.</p>
+      <p id="seller" role="status" data-nosnippet>Для просмотра реквизитов включите JavaScript.</p>
+    </details>
     <p><a href="terms.html">Пользовательское соглашение</a> · <a href="/">На главную</a></p>
   </main>
-  <script src="details.js"></script>
+  <script src="details.js?v=2"></script>
 </body>
 </html>
