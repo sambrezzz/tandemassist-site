@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; connect-src https://tandem-seller-contacts.arvis--icensing.workers.dev">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
@@ -25,23 +26,6 @@
     </section>
     <p><a href="terms.html">Пользовательское соглашение</a> · <a href="/">На главную</a></p>
   </main>
-  <script>
-    const seller = document.getElementById('seller');
-    seller.textContent = 'Загружаем реквизиты…';
-    fetch('https://tandem-seller-contacts.arvis--icensing.workers.dev/seller', {
-      credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(12000)
-    }).then(response => {
-      if (!response.ok) throw Error();
-      return response.text();
-    }).then(text => {
-      seller.textContent = text;
-    }).catch(() => {
-      seller.textContent = 'Не удалось загрузить реквизиты. ';
-      const retry = document.createElement('a');
-      retry.href = 'details.html';
-      retry.textContent = 'Повторить';
-      seller.append(retry);
-    });
-  </script>
+  <script src="details.js"></script>
 </body>
 </html>
