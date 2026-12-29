@@ -27,6 +27,15 @@ function showExample() {
 tabs('topics',index=>{topic=index;example=0;showExample()});
 select('#more').onclick=()=>{example=1-example;showExample()};
 const checkout='https://jarvis-licensing.arvis--icensing.workers.dev/buy/';
+const ticket=/^#check=([a-f0-9]{64})$/.exec(location.hash);
+if(ticket){
+  history.replaceState(null,'','#price');
+  const panel=select('#check-plan'), link=select('#check-buy');
+  link.href=checkout+'check?code='+ticket[1];
+  panel.hidden=false;
+  select('#price').scrollIntoView();
+  setTimeout(()=>{panel.hidden=true;link.removeAttribute('href')},900000);
+}
 const tariffs=['day','month','year'], prices=[39,190,590];
 let selected=1, sbp=false;
 function choosePeriod(index) {
