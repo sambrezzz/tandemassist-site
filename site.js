@@ -26,7 +26,26 @@ function showExample() {
 }
 tabs('topics',index=>{topic=index;example=0;showExample()});
 select('#more').onclick=()=>{example=1-example;showExample()};
-tabs('period',index=>select('#amount').textContent=[39,190,590][index]+' ₽',1);
+const checkout='https://jarvis-licensing.arvis--icensing.workers.dev/buy/';
+const tariffs=['day','month','year'], prices=[39,190,590];
+let selected=1, sbp=false;
+function choosePeriod(index) {
+  selected=index;
+  select('#amount').textContent=prices[index]+' ₽';
+  if(sbp) {
+    select('#buy').href=checkout+tariffs[index];
+    select('#buy').textContent='Оплатить через СБП · '+prices[index]+' ₽';
+  }
+}
+tabs('period',choosePeriod,selected);
+fetch(checkout+'status',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+  .then(r=>r.ok?r.json():null).then(data=>{
+    if(data?.enabled!==true || !tariffs.every((term,i)=>data.prices?.[term]===prices[i].toFixed(2)))return;
+    sbp=true;
+    choosePeriod(selected);
+    select('#payment-note').textContent='ЮKassa · Разовый платёж без автопродления';
+    select('#sbp-help').hidden=false;
+  }).catch(()=>{}); // Keep the existing purchase channel if checkout is unavailable.
 const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries) if(entry.isIntersecting){
     entry.target.classList.add('enter');

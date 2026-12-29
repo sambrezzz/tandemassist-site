@@ -67,11 +67,20 @@
       <h2>Выберите доступ</h2>
       <div class="plans">
         <article><h3>Бесплатный</h3><strong>0 ₽</strong><p>Добавьте приложения в «Команды» и запускайте их голосом.</p><a class="button" href="https://github.com/sambrezzz/jarvis/releases/latest/download/Jarvis-Setup.exe">Скачать Jarvis</a></article>
-        <article><h3>Полный</h3><div class="cost"><strong id="amount">190 ₽</strong><div class="segmented" id="period"><button>День</button><button>Месяц</button><button>Год</button></div></div><p>Управляйте музыкой и браузером, отправляйте сообщения и собирайте свои сценарии.</p><a class="button primary" href="https://t.me/tandemassist">Узнать о покупке в Telegram</a></article>
+        <article>
+          <h3>Полный</h3>
+          <div class="cost"><strong id="amount" aria-live="polite">190 ₽</strong><div class="segmented" id="period"><button>День</button><button>Месяц</button><button>Год</button></div></div>
+          <p>Управляйте музыкой и браузером, отправляйте сообщения и собирайте свои сценарии.</p>
+          <div class="purchase">
+            <a class="button primary" id="buy" href="https://t.me/tandemassist">Узнать о покупке в Telegram</a>
+            <small id="payment-note">Оплата через СБП на сайте пока недоступна.</small>
+          </div>
+        </article>
       </div>
       <div class="delivery">
         <h3>Как получить полный доступ</h3>
-        <p>После оплаты в заказе появится одноразовый код. В Jarvis откройте «Настройки → Аккаунт», войдите через Google и нажмите «Активировать код». Введите код и обновите статус. Срок доступа отсчитывается с активации.</p>
+        <p id="sbp-help" hidden>Выберите срок и нажмите «Оплатить через СБП». Войдите с тем же аккаунтом Google, что в Jarvis. На компьютере отсканируйте QR-код, на телефоне выберите банк. Подтвердите платёж в приложении банка. После подтверждения в Jarvis откройте «Настройки → Аккаунт → Обновить статус».</p>
+        <p>Если купили код на торговой площадке, откройте в Jarvis «Настройки → Аккаунт», войдите через Google и нажмите «Активировать код». Введите код из заказа и обновите статус.</p>
         <p><a href="terms.html">Условия подписки и возврата</a> · <a href="details.html">Контакты и реквизиты</a></p>
       </div>
     </section>

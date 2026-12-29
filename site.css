@@ -121,6 +121,8 @@ h3{font-size:24px;letter-spacing:-.03em}
 article strong{font-size:40px;letter-spacing:-.04em}
 article p{margin-bottom:10px}
 article a{margin-top:auto}
+.purchase{margin-top:auto;display:grid;gap:10px;width:100%}
+.purchase small{color:var(--muted);font-size:14px}
 .cost{flex-wrap:wrap;width:100%;gap:10px}
 .cost button{padding:6px 10px;font-size:15px}
 details{border-top:1px solid var(--edge);padding:23px 0}
