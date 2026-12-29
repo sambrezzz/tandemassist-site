@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="site.css">
   <link rel="preload" href="screens/pastel-home.png" as="image">
   <script defer src="screens.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=3"></script>
+  <script defer src="visits.js"></script>
   <script defer src="excursion.js"></script>
 </head>
 <body>
@@ -80,8 +81,9 @@
       </div>
       <div class="delivery">
         <h3>Как получить полный доступ</h3>
-        <p id="sbp-help" hidden>Выберите срок и нажмите «Оплатить через СБП». Войдите с тем же аккаунтом Google, что в Jarvis. На компьютере отсканируйте QR-код, на телефоне выберите банк. Подтвердите платёж в приложении банка. После подтверждения в Jarvis откройте «Настройки → Аккаунт → Обновить статус».</p>
-        <p>Если купили код на торговой площадке, откройте в Jarvis «Настройки → Аккаунт», войдите через Google и нажмите «Активировать код». Введите код из заказа и обновите статус.</p>
+        <p id="sbp-help" hidden>Сверьте почту в Jarvis → Настройки → Аккаунт с адресом на странице оплаты. Если адреса отличаются, нажмите «Сменить аккаунт» до оплаты. После подтверждения в банке вернитесь на сайт, затем нажмите «Обновить статус» в Jarvis. Код не нужен.</p>
+        <details><summary>У меня уже есть код</summary><p>Откройте <a href="https://jarvis-licensing.arvis--icensing.workers.dev/redeem">страницу активации</a>, войдите через тот же аккаунт Google, что в Jarvis, и введите код. В приложении откройте «Настройки → Аккаунт → Обновить статус».</p></details>
+        <p><small>После входа на страницу оплаты владельцу сайта видны аккаунт и время последнего визита за 30 дней. <a href="terms.html#visits">О статистике</a></small></p>
         <p><a href="terms.html">Условия подписки и возврата</a> · <a href="details.html">Контакты и реквизиты</a></p>
       </div>
     </section>

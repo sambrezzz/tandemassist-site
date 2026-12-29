@@ -43,7 +43,7 @@ fetch(checkout+'status',{credentials:'omit',cache:'no-store',referrerPolicy:'no-
     if(data?.enabled!==true || !tariffs.every((term,i)=>data.prices?.[term]===prices[i].toFixed(2)))return;
     sbp=true;
     choosePeriod(selected);
-    select('#payment-note').textContent='ЮKassa · Разовый платёж без автопродления';
+    select('#payment-note').textContent='Подписку получит Google-аккаунт, выбранный на сайте. Используйте ту же почту, что в Jarvis. Без кода и автопродления.';
     select('#sbp-help').hidden=false;
   }).catch(()=>{}); // Keep the existing purchase channel if checkout is unavailable.
 const reveal=new IntersectionObserver(entries=>{
