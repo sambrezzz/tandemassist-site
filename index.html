@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="preload" href="screens/pastel-home.png" as="image">
   <script defer src="screens.js"></script>
-  <script defer src="site.js?v=3"></script>
+  <script defer src="site.js?v=4"></script>
   <script defer src="visits.js"></script>
   <script defer src="excursion.js"></script>
 </head>
@@ -67,6 +67,11 @@
     </section>
     <section class="wrap reveal" id="price">
       <h2>Выберите доступ</h2>
+      <div id="check-plan" hidden>
+        <p>Проверка СБП · Полный доступ на 1 час без автопродления</p>
+        <a class="button primary" id="check-buy" rel="noreferrer">Оплатить 1 ₽</a>
+        <a href="/#price">Обычные тарифы</a>
+      </div>
       <div class="plans">
         <article><h3>Бесплатный</h3><strong>0 ₽</strong><p>Добавьте приложения в «Команды» и запускайте их голосом.</p><a class="button" href="https://github.com/sambrezzz/jarvis/releases/latest/download/Jarvis-Setup.exe">Скачать Jarvis</a></article>
         <article>
